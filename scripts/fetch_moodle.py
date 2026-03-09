@@ -10,7 +10,14 @@ from pathlib import Path
 
 LATEST_PAGE = "https://download.moodle.org/releases/latest/"
 
-html = urllib.request.urlopen(LATEST_PAGE).read().decode("utf-8", errors="ignore")
+req = urllib.request.Request(
+    LATEST_PAGE,
+    headers={
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    },
+)
+html = urllib.request.urlopen(req).read().decode("utf-8", errors="ignore")
 
 # Find the first official fixed release block:
 # Example on the page:
@@ -45,7 +52,12 @@ extract_root = workspace / "moodle"
 if extract_root.exists():
     shutil.rmtree(extract_root)
 
-urllib.request.urlretrieve(download_url, archive_path)
+download_req = urllib.request.Request(
+    download_url,
+    headers={"User-Agent": "Mozilla/5.0"},
+)
+with urllib.request.urlopen(download_req) as response, open(archive_path, "wb") as f:
+    f.write(response.read())
 
 tmp_dir = workspace / "_moodle_extract"
 if tmp_dir.exists():
