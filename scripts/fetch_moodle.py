@@ -34,10 +34,10 @@ version = match.group(1)
 series = match.group(2)
 
 major, minor = series.split(".")
-stable_path = f"stable{major}{minor}"
+stable_path = f"stable{major}{minor.zfill(2)}"
 
 filename = f"moodle-{version}.tgz"
-download_url = f"https://packaging.moodle.org/{stable_path}/{filename}"
+download_url = f"https://download.moodle.org/download.php/direct/{stable_path}/{filename}"
 
 print("Resolved Moodle version:", version)
 print("Download URL:", download_url)
