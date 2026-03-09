@@ -1,0 +1,6 @@
+moodle/
+*.tgz
+_moodle_extract/
+.DS_Store
+.env
+.env.*
