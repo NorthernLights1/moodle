@@ -40,7 +40,7 @@ series = match.group(2)  # e.g. 5.1
 major, minor = series.split(".")
 stable_path = f"stable{major}{minor}"
 filename = f"moodle-{version}.tgz"
-download_url = f"https://download.moodle.org/download.php/{stable_path}/{filename}"
+download_url = f"https://download.moodle.org/download.php/direct/{stable_path}/{filename}"
 
 print(f"Resolved Moodle version: {version}")
 print(f"Resolved Moodle download URL: {download_url}")
